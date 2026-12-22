@@ -25,4 +25,5 @@ Technical video ideas for the channel. Ranked by fit with the channel format: co
 - [x] Athena powered by DuckDB (`athena-duckdb-demo/`)
 - [x] AWS Context (`aws-context-demo/`) — console-only, sample store context graph, chat with traceable answers
 - [x] Ontology explained with a local LLM (`ontology-demo/`) — Tesla T4 local demo over a SQLite orders database, comparing a direct LLM's SQL answer with an ontology-powered LLM's answer
+- [x] Ontology role-based access control (`ontology-rbac-demo/`) — Tesla T4 local demo showing `can_access` / `cannot_access` role rules (`support` blocked, `finance` allowed)
 - [ ] AWS Greenlight (`aws-greenlight-demo/`) — built, awaiting preview access (Step 0 in its README)

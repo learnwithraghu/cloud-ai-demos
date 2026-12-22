@@ -1,0 +1,18 @@
+# Business ontology + role-based access rules
+
+Electronics:
+  is_a: ProductGroup
+  maps_to: products.category IN ('Laptop', 'Phone', 'Headphones')
+
+Revenue:
+  is_a: Metric
+  maps_to: SUM(orders.amount)
+  only_when: orders.status IN ('shipped', 'delivered')
+
+roles:
+  finance:
+    can_access: [Revenue, Electronics]
+  support:
+    can_access: [Electronics]
+    cannot_access: [Revenue]
+    rule: If the user asks for Revenue, do NOT write SQL. Reply with "ACCESS DENIED: Only the finance role can view Revenue."

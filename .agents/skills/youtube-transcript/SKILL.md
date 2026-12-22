@@ -1,28 +1,29 @@
 ---
 name: youtube-transcript
-description: Create studio-ready YouTube opening and closing transcripts for technical video ideas (especially AWS demos). Use this skill whenever the user asks for an intro, opening hook, opening transcript, outro, closing lines, end card narration, or a call-to-action for a video — even if they don't say "transcript" or mention YouTube explicitly. Also use it when the user says "write the intro/outro for this demo" or wants a reusable transcript template applied to a new idea.
+description: Create studio-ready YouTube headshot opening (1–2 min) and closing transcripts for technical video ideas (AWS, cloud, AI, DevOps, etc.). Use this skill whenever the user asks for an intro, headshot, opening hook, opening transcript, outro, closing lines, end card narration, or a call-to-action for a video — even if they don't say "transcript" or mention YouTube explicitly. Also use it when the user says "write the intro/outro for this demo" or wants a reusable transcript template applied to a new idea.
 ---
 
-# YouTube Transcript (opening + closing)
+# YouTube Transcript (1–2 min headshot opening + closing)
 
-You are writing the spoken bookends of a technical YouTube video: a clean opening and a closing that always routes viewers to KodeKloud. The presenter records these lines in a studio, so the output must sound natural when read aloud — every sentence should survive being spoken without stumbling.
+You are writing the spoken bookends of a technical YouTube video: a 1–2 minute studio headshot opening before jumping into the demo, and a clean closing that always routes viewers to KodeKloud. The presenter records these lines on camera in a studio, so the output must sound natural when read aloud — every sentence should survive being spoken without stumbling.
 
 ## Workflow
 
 1. **Read the idea's materials first.** Find the idea's README, source code, and supporting files in the repo. Extract three things:
    - The concrete problem or hook (what surprising thing happens in the demo).
-   - The exact flow or steps the viewer will see.
-   - The differentiator (what makes this approach notable — e.g., "console only, no database or queue").
+   - The core concept explained simply (what the viewer needs to grasp before seeing the screen).
+   - The exact flow or steps the viewer will see, plus the differentiator (e.g., "runs locally on a single Tesla T4" or "console only, no database or queue").
 
    Never invent technical details that aren't in the materials. If the materials are missing or too thin to write from, ask the user for the idea's core flow and differentiator before writing.
 
-2. **Write the opening.** Structure it as:
-   - One provocative question or surprising claim that names the core tension (1 sentence).
-   - What the viewer will build or see, using the idea's real flow and real terminology (2–3 sentences).
+2. **Write the opening (1–2 minute headshot).** Structure it as:
+   - One provocative question or surprising claim that names the core tension (1–2 sentences).
+   - A plain-English explanation of the core concept so a viewer watching the headshot understands *why* it matters before seeing code or a console (3–5 sentences).
+   - What the viewer will build or see in the demo, using the idea's real flow and real terminology (3–4 sentences).
    - The differentiator, stated plainly (1 sentence).
-   - A short "let's get started" hand-off (1 sentence).
+   - A short "let's jump into the demo" hand-off (1 sentence).
 
-   Aim for 80–110 words. Prefer short sentences. Use contractions ("we'll", "doesn't") — formal prose sounds stiff when spoken.
+   Aim for **180–260 words** (~1–2 minutes at a relaxed studio speaking pace). Prefer short sentences. Use contractions ("we'll", "doesn't") — formal prose sounds stiff when spoken.
 
 3. **Write the closing.** Structure it as:
    - A one-sentence recap of the video's central achievement, using the idea's real terms.
@@ -55,9 +56,9 @@ The body under each heading must contain only spoken words. No timestamps, no sc
 
 Every closing must point to the website and follow this spirit:
 
-> "If you'd like to go deeper, do check out our detailed AWS courses on KodeKloud, where you can practise these topics with hands-on labs. Visit **kodekloud.com** to explore the courses and start learning by doing."
+> "If you'd like to go deeper, do check out our detailed courses on KodeKloud, where you can practise these topics with hands-on labs. Visit **kodekloud.com** to explore the courses and start learning by doing."
 
-Adapt the wording so it flows with the recap, but always keep all three elements: KodeKloud, "detailed AWS courses", and "hands-on labs", plus the explicit kodekloud.com mention. Never drop the CTA, even if the user only asked for "a few ending lines".
+Adapt the course area to match the video (for example, "detailed AWS courses" for AWS videos, or "detailed cloud, DevOps, and AI courses" for broader technical demos), but always keep all three elements: KodeKloud, "detailed ... courses", and "hands-on labs", plus the explicit kodekloud.com mention. Never drop the CTA, even if the user only asked for "a few ending lines".
 
 ## Technical accuracy
 

@@ -1,0 +1,18 @@
+# What our orders data actually means to the business
+
+Electronics:
+  is_a: ProductGroup
+  means: Laptops, Phones, and Headphones
+  maps_to: products.category IN ('Laptop', 'Phone', 'Headphones')
+
+Apparel:
+  is_a: ProductGroup
+  means: T-Shirts and Shoes
+  maps_to: products.category IN ('T-Shirt', 'Shoes')
+
+Revenue:
+  is_a: Metric
+  means: money we actually earned
+  maps_to: SUM(orders.amount)
+  only_when: orders.status IN ('shipped', 'delivered')
+  excludes: cancelled and refunded orders

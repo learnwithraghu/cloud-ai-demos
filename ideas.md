@@ -1,6 +1,6 @@
-# Video idea backlog — re:Invent 2026
+# YouTube video ideas
 
-Verified against the AWS News Blog (Dec 2026). Ranked by fit with the channel format: console-only, one wow moment, 5–7 minutes, tried out for free. Each idea becomes a folder following the `lambda-durable-functions-demo` pattern (README + paste-ready assets + transcript via the youtube-transcript skill).
+Technical video ideas for the channel. Ranked by fit with the channel format: concise setup, one wow moment, 5–7 minutes, with a 1–2 minute studio headshot opening before jumping into the demo. Each idea becomes a folder following the `lambda-durable-functions-demo` / `ontology-demo` pattern (README + paste-ready assets + transcript via the `youtube-transcript` skill).
 
 ## Ready to build (low hassle)
 
@@ -25,4 +25,5 @@ Verified against the AWS News Blog (Dec 2026). Ranked by fit with the channel fo
 - [x] Athena powered by DuckDB (`athena-duckdb-demo/`)
 - [x] AI chatbot on Lambda + Function URL (`lambda-chatbot-demo/`) — console-only chatbot, request/response via Bedrock Converse
 - [x] AWS Context (`aws-context-demo/`) — console-only, sample store context graph, chat with traceable answers
+- [x] Ontology explained with a local LLM (`ontology-demo/`) — Tesla T4 local demo over a SQLite orders database, comparing a direct LLM's SQL answer with an ontology-powered LLM's answer
 - [ ] AWS Greenlight (`aws-greenlight-demo/`) — built, awaiting preview access (Step 0 in its README)

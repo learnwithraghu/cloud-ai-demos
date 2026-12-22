@@ -21,9 +21,8 @@ Technical video ideas for the channel. Ranked by fit with the channel format: co
 
 ## Built
 
-- [x] Lambda durable functions (`lambda-durable-functions-demo/`)
+- [x] Lambda durable functions (`lambda-durable-functions-demo/`) — console-only Python durable workflow (`charge-card` → 30s wait → `send-receipt`)
 - [x] Athena powered by DuckDB (`athena-duckdb-demo/`)
-- [x] AI chatbot on Lambda + Function URL (`lambda-chatbot-demo/`) — console-only chatbot, request/response via Bedrock Converse
 - [x] AWS Context (`aws-context-demo/`) — console-only, sample store context graph, chat with traceable answers
 - [x] Ontology explained with a local LLM (`ontology-demo/`) — Tesla T4 local demo over a SQLite orders database, comparing a direct LLM's SQL answer with an ontology-powered LLM's answer
 - [ ] AWS Greenlight (`aws-greenlight-demo/`) — built, awaiting preview access (Step 0 in its README)

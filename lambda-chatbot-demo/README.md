@@ -1,6 +1,10 @@
 # YouTube Demo: Build an AI Chatbot on Lambda (Console Only)
 
-**YouTube title:** Build an AI Chatbot on AWS Lambda in 5 Minutes (No Servers, No API Gateway)
+**YouTube title (main):** Build an AI Chatbot on AWS Lambda in 5 Minutes (No Servers, No API Gateway)
+
+**Alternate titles:**
+- One Lambda File, One Live URL: Serverless AI Chatbot With Amazon Bedrock
+- The Simplest Way to Host an AI Chatbot on AWS (Console Only)
 
 A 5–7 minute, console-only demo: a working AI chatbot on a live HTTPS URL, built entirely in the AWS console. One Lambda function serves the chat page and answers through Amazon Bedrock. No server to manage, no container, no API Gateway.
 

@@ -1,6 +1,10 @@
-# Direct LLM vs. Ontology-Powered LLM (Orders data, Tesla T4)
+# Ontology Explained in 5 Minutes (Local LLM Demo)
 
-**YouTube title:** Why Your LLM Gets Business Data Wrong (Direct LLM vs Ontology Demo)
+**YouTube title (main):** What Is an Ontology in AI? (Simple Demo With a Real Database)
+
+**Alternate titles:**
+- Why AI Needs an Ontology — Explained With One SQL Query
+- Stop Guessing With Prompts: How an Ontology Fixes AI on Your Data
 
 A small demo that asks a local LLM one business question about an orders database, twice:
 

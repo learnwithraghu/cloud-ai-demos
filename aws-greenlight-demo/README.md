@@ -1,6 +1,10 @@
 # YouTube Demo: AWS Greenlight for AI Agents
 
-**YouTube title:** Stop AI Agents From Going Rogue: AWS Greenlight Demo ($40 Allowed, $500 Blocked)
+**YouTube title (main):** Stop AI Agents From Going Rogue: AWS Greenlight Demo ($40 Allowed, $500 Blocked)
+
+**Alternate titles:**
+- AWS Greenlight Explained: Hard Guardrails for AI Agents With Real Tools
+- Can You Trust an AI Agent With Refunds? Testing AWS Greenlight Live
 
 An 8–10 minute demo of the re:Invent 2026 preview launch: AWS Greenlight drafts your agent's rules from your own documents and traces, verifies them with automated reasoning, and enforces them deterministically outside the agent's harness — so a call that breaks a rule is blocked before it runs.
 

@@ -1,5 +1,7 @@
 # YouTube Demo: AWS Lambda Durable Functions
 
+**YouTube title:** AWS Lambda Durable Functions Explained: Pause & Resume Without Repeating Work
+
 A 5–7 minute, console-only demo showing how a Lambda durable function can pause, resume, and preserve completed work without a database, queue, or external workflow service.
 
 ## The story

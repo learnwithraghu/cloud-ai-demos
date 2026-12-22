@@ -1,5 +1,7 @@
 # YouTube Demo: Amazon Athena Powered by DuckDB
 
+**YouTube title:** AWS Put DuckDB Inside Athena — 2x Faster, 50% Cheaper SQL (Live Demo)
+
 A 5–7 minute, console-only demo of the re:Invent 2026 launch where Amazon Athena runs the DuckDB engine in preview — same SQL you already know, up to twice as fast, and up to 50% cheaper on large datasets, with zero infrastructure to manage.
 
 ## The story

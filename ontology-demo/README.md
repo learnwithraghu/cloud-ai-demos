@@ -1,5 +1,7 @@
 # Direct LLM vs. Ontology-Powered LLM (Orders data, Tesla T4)
 
+**YouTube title:** Why Your LLM Gets Business Data Wrong (Direct LLM vs Ontology Demo)
+
 A small demo that asks a local LLM one business question about an orders database, twice:
 
 1. **Direct LLM**: sees only the table schema.

@@ -1,5 +1,7 @@
 # YouTube Demo: AWS Context — Shared Business Knowledge for Agents
 
+**YouTube title:** AWS Context Explained: Give AI Agents Your Business Definitions (Live Demo)
+
 A 5–7 minute, console-only demo of the re:Invent GA launch: AWS Context builds a governed context graph that maps your data, documents, and business rules — so agents answer with your definitions, not generic ones. Every answer traces back to its source.
 
 ## The story

@@ -23,9 +23,6 @@ Business ontology:
 Question: {QUESTION}
 """
 
-print("=== DEBUG: PROMPT SENT TO LLM (WITH ONTOLOGY) ===")
-print(prompt)
-
 # 3. Ask the same local LLM running on the T4
 response = requests.post(
     "http://localhost:11434/api/generate",

@@ -18,9 +18,6 @@ Database schema:
 Question: {QUESTION}
 """
 
-print("=== PROMPT SENT TO LLM (NO ONTOLOGY) ===")
-print(prompt)
-
 # 2. Ask the local LLM running on the T4
 response = requests.post(
     "http://localhost:11434/api/generate",

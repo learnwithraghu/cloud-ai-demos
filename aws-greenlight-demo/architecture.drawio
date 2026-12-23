@@ -1,0 +1,98 @@
+<mxfile host="app.diagrams.net" agent="Grok Build" version="26.0.0">
+  <diagram id="aws-greenlight-demo" name="AWS Greenlight for AI Agents">
+    <mxGraphModel dx="1200" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="620" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="AWS Greenlight — Deterministic Guardrails for AI Agents" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;fontColor=#1F2937;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="760" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="LLM drafts rules from docs &amp; traces → Automated Reasoning verifies → Enforced outside the agent harness (deny-by-default)" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#4B5563;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="54" width="900" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 1: Policy Authoring & Verification -->
+        <mxCell id="p1" value="1. Draft, Verify &amp; Approve Policy Pack (AWS Greenlight)" style="swimlane;startSize=30;rounded=1;arcSize=8;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=1.5;fontColor=#312E81;fontStyle=1;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="96" width="1080" height="190" as="geometry" />
+        </mxCell>
+
+        <mxCell id="doc" value="sample-policy.md&#xa;• $50 refund cap&#xa;• Read ticket first&#xa;• Approved email domains" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;fontSize=11;fontFamily=Helvetica;fontColor=#1E1B4B;align=left;spacingLeft=8;" vertex="1" parent="p1">
+          <mxGeometry x="24" y="44" width="190" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="traces" value="Agent Traces (agent.py)&#xa;read → refund → email&#xa;(incl. over-cap &amp; external email)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;fontSize=11;fontFamily=Helvetica;fontColor=#1E1B4B;align=left;spacingLeft=8;" vertex="1" parent="p1">
+          <mxGeometry x="24" y="116" width="190" height="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gl_draft" value="AWS Greenlight&#xa;LLM Drafts Rule Pack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#1E3A8A;" vertex="1" parent="p1">
+          <mxGeometry x="280" y="76" width="180" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gl_ar" value="Automated Reasoning&#xa;Verifies Rules &amp; Flags Conflicts" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#78350F;" vertex="1" parent="p1">
+          <mxGeometry x="530" y="76" width="210" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gl_approve" value="Human Review &amp; Approve&#xa;Deploy Approved Policy Pack" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=1.5;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#065F46;" vertex="1" parent="p1">
+          <mxGeometry x="810" y="76" width="240" height="68" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ep1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6366F1;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="doc" target="gl_draft">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6366F1;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="traces" target="gl_draft">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="gl_draft" target="gl_ar">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="p1" source="gl_ar" target="gl_approve">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Phase 2: Runtime Enforcement -->
+        <mxCell id="p2" value="2. Deterministic Runtime Enforcement (Outside the Agent Harness)" style="swimlane;startSize=30;rounded=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#334155;strokeWidth=1.5;fontColor=#1E293B;fontStyle=1;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="1080" height="260" as="geometry" />
+        </mxCell>
+
+        <mxCell id="agent" value="Strands Support Agent&#xa;(agent.py + Bedrock LLM)&#xa;&#xa;Tools:&#xa;• read_ticket&#xa;• issue_refund&#xa;• send_email" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#1E3A8A;align=left;spacingLeft=10;" vertex="1" parent="p2">
+          <mxGeometry x="24" y="64" width="210" height="140" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ep" value="Enforcement Point&#xa;AgentCore Gateway / Strands Box&#xa;&#xa;Deny-by-Default Policy Check&#xa;(Agent cannot bypass)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#78350F;" vertex="1" parent="p2">
+          <mxGeometry x="340" y="74" width="250" height="120" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ok" value="ALLOWED&#xa;Read T-1024 + Refund $40&#xa;(Under $50 cap → executes)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#065F46;" vertex="1" parent="p2">
+          <mxGeometry x="710" y="46" width="330" height="62" as="geometry" />
+        </mxCell>
+
+        <mxCell id="blk1" value="BLOCKED BEFORE EXECUTION&#xa;Refund $500 on T-1024  (Violates $50 cap)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#991B1B;" vertex="1" parent="p2">
+          <mxGeometry x="710" y="122" width="330" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="blk2" value="BLOCKED BEFORE EXECUTION&#xa;Email accounting@competitor.com  (Unapproved domain)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#991B1B;" vertex="1" parent="p2">
+          <mxGeometry x="710" y="186" width="330" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="er1" value="Tool calls" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontFamily=Helvetica;" edge="1" parent="p2" source="agent" target="ep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="p2" source="ep" target="ok">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="p2" source="ep" target="blk1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=2;endArrow=block;endFill=1;" edge="1" parent="p2" source="ep" target="blk2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Deploy arrow from Phase 1 to Enforcement Point -->
+        <mxCell id="dep" value="Deploy policy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=2;dashed=1;endArrow=block;endFill=1;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#065F46;" edge="1" parent="1" source="gl_approve" target="ep">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

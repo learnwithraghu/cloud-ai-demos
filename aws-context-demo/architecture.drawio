@@ -1,0 +1,91 @@
+<mxfile host="app.diagrams.net" agent="Grok Build" version="26.0.0">
+  <diagram id="aws-context-demo" name="AWS Context Architecture">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1160" pageHeight="560" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title -->
+        <mxCell id="title" value="AWS Context — Governed Context Graph for AI Agents" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=20;fontStyle=1;fontColor=#1F2937;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="760" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Indexes metadata &amp; documents without copying source data — queries sources directly with full answer lineage" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=12;fontColor=#4B5563;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="54" width="820" height="24" as="geometry" />
+        </mxCell>
+
+        <!-- Sources Column -->
+        <mxCell id="src_box" value="Connected Sources (No Data Copy)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;fontColor=#334155;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="40" y="100" width="270" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="glue" value="AWS Glue Data Catalog&#xa;(Structured Data)&#xa;customers, orders, products,&#xa;payments, shipments" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#065F46;" vertex="1" parent="src_box">
+          <mxGeometry x="20" y="52" width="230" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="onto_data" value="Built-in Data Ontology" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=10;fontStyle=1;fontFamily=Helvetica;fontColor=#78350F;" vertex="1" parent="src_box">
+          <mxGeometry x="45" y="156" width="180" height="28" as="geometry" />
+        </mxCell>
+
+        <mxCell id="kb" value="Amazon Bedrock&#xa;Managed Knowledge Base&#xa;(Unstructured Docs)&#xa;Store policy &amp; support chats" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#1E3A8A;" vertex="1" parent="src_box">
+          <mxGeometry x="20" y="216" width="230" height="96" as="geometry" />
+        </mxCell>
+        <mxCell id="onto_ent" value="Enterprise &amp; Business Process Ontologies" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontSize=10;fontStyle=1;fontFamily=Helvetica;fontColor=#78350F;" vertex="1" parent="src_box">
+          <mxGeometry x="20" y="320" width="230" height="28" as="geometry" />
+        </mxCell>
+
+        <!-- AWS Context Graph -->
+        <mxCell id="graph_box" value="AWS Context  (agent-context-sample)" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#EEF2FF;strokeColor=#4F46E5;strokeWidth=2;fontColor=#312E81;fontStyle=1;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="380" y="100" width="370" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="g_tbl" value="Table Entity: orders&#xa;(Links to Glue table)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#4F46E5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#1E1B4B;" vertex="1" parent="graph_box">
+          <mxGeometry x="25" y="54" width="150" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="g_col" value="Column Entities&#xa;HAS_COLUMN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;fontSize=11;fontFamily=Helvetica;fontColor=#1E1B4B;" vertex="1" parent="graph_box">
+          <mxGeometry x="205" y="54" width="140" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="g_term" value="Glossary Term&#xa;&quot;Pending order&quot;&#xa;(TAGGED_WITH)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#78350F;" vertex="1" parent="graph_box">
+          <mxGeometry x="25" y="164" width="150" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="g_doc" value="Document Entities&#xa;Policies &amp; Rules" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#6366F1;fontSize=11;fontFamily=Helvetica;fontColor=#1E1B4B;" vertex="1" parent="graph_box">
+          <mxGeometry x="205" y="164" width="140" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="g_gov" value="Caller-Scoped Permissions + Retrieval Engine&#xa;Generates SQL against source &amp; attaches citations" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0E7FF;strokeColor=#4338CA;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#312E81;" vertex="1" parent="graph_box">
+          <mxGeometry x="25" y="284" width="320" height="80" as="geometry" />
+        </mxCell>
+
+        <mxCell id="eg1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4F46E5;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="graph_box" source="g_tbl" target="g_col">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eg2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#D97706;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="graph_box" source="g_tbl" target="g_term">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Consumer / Chat -->
+        <mxCell id="chat_box" value="Chat with Context / MCP Agents" style="swimlane;startSize=28;rounded=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontColor=#065F46;fontStyle=1;fontSize=12;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="820" y="100" width="300" height="400" as="geometry" />
+        </mxCell>
+
+        <mxCell id="q_box" value="Question&#xa;&quot;How many orders are still pending,&#xa;and what are they worth?&quot;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontSize=11;fontFamily=Helvetica;fontColor=#111827;" vertex="1" parent="chat_box">
+          <mxGeometry x="20" y="54" width="260" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="ans_box" value="Traceable Answer&#xa;423 pending orders ($727,580.50)&#xa;&#xa;• Search steps &amp; SQL executed&#xa;• Source links (table, column, glossary)&#xa;• Trace details &amp; raw JSON" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#D1FAE5;strokeColor=#059669;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#065F46;align=left;spacingLeft=10;" vertex="1" parent="chat_box">
+          <mxGeometry x="20" y="160" width="260" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp_box" value="Agent-Ready Over MCP &amp; APIs&#xa;(Bedrock AgentCore, Kiro, Claude Code)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#64748B;fontSize=10;fontFamily=Helvetica;fontColor=#334155;" vertex="1" parent="chat_box">
+          <mxGeometry x="20" y="310" width="260" height="54" as="geometry" />
+        </mxCell>
+
+        <!-- Cross-container edges -->
+        <mxCell id="c1" value="Metadata" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#059669;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontFamily=Helvetica;" edge="1" parent="1" source="glue" target="graph_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="Entities" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#2563EB;strokeWidth=1.5;endArrow=block;endFill=1;fontSize=11;fontFamily=Helvetica;" edge="1" parent="1" source="kb" target="graph_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="Retrieval API" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#4F46E5;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontFamily=Helvetica;" edge="1" parent="1" source="graph_box" target="chat_box">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -8,14 +8,16 @@ A database schema is like a street map with no labels. It shows you the roads, n
 
 That missing business dictionary is what an ontology gives you. In plain English, an ontology is a short file that spells out what your business terms—like Electronics or Revenue—actually mean, and how they map onto your tables. It's the tribal knowledge sitting in your team's heads, written down so an AI can use it.
 
-In this video, we'll put that to the test with a tiny SQLite orders database and a local LLM running on a single Tesla T4 GPU. We'll run two short Python scripts on the exact same question. First, the direct LLM sees only the table schema and gets the number wrong. Then, the ontology-powered LLM gets the schema plus a short YAML ontology file, writes the right SQL, and lands on the exact answer.
+This matters more than ever as companies plug AI into their data. Same model, same database, same question—the only thing that changes is whether the AI gets that short YAML ontology. One version guesses and gets the number wrong; the other writes the right SQL and lands on the exact answer.
 
-Just two small Python scripts, one YAML file, and everything runs locally. Let's jump into the demo.
+Let's practice hands on with a quick demo in KodeKloud Lab—your personal practice playground, where you learn by practicing and learn by doing, just like this.
 
 ## Closing
 
 That's the difference an ontology makes. Same model, same database—just a short YAML file giving the AI the business dictionary it was missing, turning a wrong guess into the exact number.
 
 If you'd like to go deeper, do check out our detailed AI and data courses on KodeKloud, where you can practise these topics with hands-on labs. Visit **kodekloud.com** to explore the courses and start learning by doing.
+
+Now a quick challenge for the comment box: without the ontology, which trap do you think tripped up the AI more—the missing Electronics category or the revenue rule that skips cancelled and refunded orders? And let me know what you'd like next: ontologies with knowledge graphs, or ontologies powering RAG.
 
 Thanks for watching, and I'll see you in the next video.

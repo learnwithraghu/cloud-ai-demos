@@ -19,18 +19,19 @@ You are writing the spoken bookends of a technical YouTube video: a 1–2 minute
 2. **Write the opening (1–2 minute headshot).** Structure it as:
    - One provocative question or surprising claim that names the core tension (1–2 sentences).
    - A plain-English explanation of the core concept so a viewer watching the headshot understands *why* it matters before seeing code or a console (3–5 sentences).
-   - What the viewer will build or see in the demo, using the idea's real flow and real terminology (3–4 sentences).
-   - The differentiator, stated plainly (1 sentence).
-   - A short "let's jump into the demo" hand-off (1 sentence).
+   - For a new feature or launch: when it was released and why it's a big change, including why it matters in the AI space (2–3 sentences). For a concept video: why it matters now that AI is being connected to real systems.
+   - The core difference or wow moment, stated cleanly (1–2 sentences). For new features, contrast the old way with the new way without dragging. Don't narrate a step-by-step demo walkthrough, and don't use "In this demo" or "In this video" phrasing.
+   - This exact hand-off as the last sentence: "Let's practice hands on with a quick demo in KodeKloud Lab—your personal practice playground, where you learn by practicing and learn by doing, just like this."
 
    Aim for **180–260 words** (~1–2 minutes at a relaxed studio speaking pace). Prefer short sentences. Use contractions ("we'll", "doesn't") — formal prose sounds stiff when spoken.
 
 3. **Write the closing.** Structure it as:
    - A one-sentence recap of the video's central achievement, using the idea's real terms.
    - The KodeKloud call-to-action (see below — this is mandatory in every closing).
+   - A creative "let me know in the comment box" engagement hook tailored to the video (for example, asking viewers to guess a right answer, pick between two options from the demo, or tell you which related topic they want covered next).
    - A warm sign-off ("Thanks for watching, and I'll see you in the next video" or similar).
 
-   Aim for 50–80 words.
+   Aim for 90–130 words.
 
 4. **Save the output** as `transcript.md` inside the idea's directory (create one if the idea doesn't have its own directory). Use the exact template in the next section.
 
@@ -64,11 +65,11 @@ Adapt the course area to match the video (for example, "detailed AWS courses" fo
 
 These are educational videos, so precision matters more than punch:
 
-- Match the source materials' terminology exactly (e.g., "durable functions", "checkpointed results", "execution timeline").
+- Match the source materials' terminology exactly (e.g., "Web Functions", "revision", "HTTPS endpoint").
 - Preserve the source's careful claims. If the README says a step's result is restored from a checkpoint, say that — don't upgrade it to a stronger claim like "exactly once" or "guaranteed no duplicates" that the source deliberately avoids.
 - If the demo simulates something (a payment, a webhook), keep the word "simulated" in the transcript so viewers aren't misled.
 - Don't add marketing superlatives ("blazing fast", "game-changing") — let the demo speak for itself.
 
 ## Reference example
 
-For a complete worked example of the target voice, structure, and CTA placement, read `lambda-durable-functions-demo/transcript.md` in this repo. Match its tone: direct, concrete, conversational, technically precise.
+For a complete worked example of the target voice, structure, and CTA placement, read `lambda-web-functions-demo/transcript.md` in this repo. Match its tone: direct, concrete, conversational, technically precise.

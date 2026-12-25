@@ -69,37 +69,32 @@ Listed in suggested build order. All can start on one machine with open-source t
 
 ## New for review: Hugging Face (not built)
 
-Listed in suggested build order. All but the last run on the Tesla T4. Check each feature against current Hugging Face docs before building.
+Simple demos: one idea, a few lines, a result you can see. All run on the Tesla T4.
 
-### 1. I Downloaded an AI Model and It Ran Code on My Machine
+### 1. Run a Hugging Face Model With One Command
 
-- **Demo:** Load a model file we made ourselves in the pickle format; a harmless message shows it executed code. Then load safetensors, which holds only weights.
-- **Why it's fresh:** Students download models daily and rarely ask what's inside.
-- **Risk:** Recent `torch.load` blocks this by default, so show that too. Keep the payload harmless and never upload the file.
+- **Demo:** Pick a model on Hugging Face and run it with `ollama run hf.co/<user>/<model>`.
+- **Student takeaway:** How to try a new model in a minute.
 
-### 2. I Built My Own ChatGPT API With One Command
+### 2. Find Anything in a Photo Just by Typing Its Name
 
-- **Demo:** Start `transformers serve`, then point the OpenAI Python client at the T4.
-- **Why it's fresh:** Same app code, your own model and server.
-- **Risk:** Command options change between releases, so pin the version.
+- **Demo:** Type "red cup" or "helmet", and the model draws a box around it.
+- **Student takeaway:** Object detection without training.
 
-### 3. This AI Agent Writes Python Instead of Calling Tools
+### 3. Ask Questions About Any Screenshot
 
-- **Demo:** A smolagents code agent solves a multi-step question by writing and running code, with every step visible.
-- **Why it's fresh:** Most students have only seen JSON tool calling.
-- **Risk:** Small models make mistakes. The agent runs code, so use a sandbox (links to the MicroVM video).
+- **Demo:** Give a small vision model an error screenshot or a bill and ask what it says.
+- **Student takeaway:** Models can read images, not only text.
 
-### 4. My GPU Made Subtitles for This Video
+### 4. Build a Web App for Your AI in 10 Lines
 
-- **Demo:** Run an open speech model on a short clip and produce a subtitle file with word timings, in more than one language.
-- **Why it's fresh:** The result is something students can use the same day.
-- **Risk:** Choose a model that fits the T4 and supports word timings.
+- **Demo:** Wrap a model in Gradio and open it in the browser.
+- **Student takeaway:** Turn a script into something others can use.
 
-### 5. I Rented a GPU With One Command
+### 5. Type a Sentence, Get a Picture on Your Own GPU
 
-- **Demo:** Send a script to Hugging Face Jobs, watch the logs, and collect the result with no server to set up.
-- **Why it's fresh:** GPU work without owning or configuring a machine.
-- **Risk:** Jobs is paid. Confirm account requirements and price first.
+- **Demo:** Generate images locally with a small, fast image model and change the prompt live.
+- **Student takeaway:** How text-to-image works in practice.
 
 ## Parked (AI ideas not picked yet)
 

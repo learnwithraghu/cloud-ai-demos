@@ -67,6 +67,40 @@ Listed in suggested build order. All can start on one machine with open-source t
 - **Why it's fresh:** It connects your ontology videos to the lakehouse.
 - **Risk:** Model output varies; keep the catalog small.
 
+## New for review: Hugging Face (not built)
+
+Listed in suggested build order. All but the last run on the Tesla T4. Check each feature against current Hugging Face docs before building.
+
+### 1. I Downloaded an AI Model and It Ran Code on My Machine
+
+- **Demo:** Load a model file we made ourselves in the pickle format; a harmless message shows it executed code. Then load safetensors, which holds only weights.
+- **Why it's fresh:** Students download models daily and rarely ask what's inside.
+- **Risk:** Recent `torch.load` blocks this by default, so show that too. Keep the payload harmless and never upload the file.
+
+### 2. I Built My Own ChatGPT API With One Command
+
+- **Demo:** Start `transformers serve`, then point the OpenAI Python client at the T4.
+- **Why it's fresh:** Same app code, your own model and server.
+- **Risk:** Command options change between releases, so pin the version.
+
+### 3. This AI Agent Writes Python Instead of Calling Tools
+
+- **Demo:** A smolagents code agent solves a multi-step question by writing and running code, with every step visible.
+- **Why it's fresh:** Most students have only seen JSON tool calling.
+- **Risk:** Small models make mistakes. The agent runs code, so use a sandbox (links to the MicroVM video).
+
+### 4. My GPU Made Subtitles for This Video
+
+- **Demo:** Run an open speech model on a short clip and produce a subtitle file with word timings, in more than one language.
+- **Why it's fresh:** The result is something students can use the same day.
+- **Risk:** Choose a model that fits the T4 and supports word timings.
+
+### 5. I Rented a GPU With One Command
+
+- **Demo:** Send a script to Hugging Face Jobs, watch the logs, and collect the result with no server to set up.
+- **Why it's fresh:** GPU work without owning or configuring a machine.
+- **Risk:** Jobs is paid. Confirm account requirements and price first.
+
 ## Parked (AI ideas not picked yet)
 
 - **This AI Doesn't Write Left to Right** (T4): watch a diffusion language model fill in blanks in any order.

@@ -2,7 +2,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from transformers import pipeline
 
-photo, words = sys.argv[1], sys.argv[2:]  # python find.py photo.jpg "cat" "remote control"
+photo, words = sys.argv[1], sys.argv[2:]  # python find.py photo.jpg "pineapple" "banana"
 detector = pipeline("zero-shot-object-detection", model="google/owlv2-base-patch16-ensemble", device="cuda")
 image = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")  # keep phone photos upright
 draw, size = ImageDraw.Draw(image), max(image.width // 50, 16)

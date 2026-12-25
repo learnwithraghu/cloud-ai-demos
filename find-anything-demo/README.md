@@ -6,11 +6,7 @@ Runs on a Tesla T4. `find.py` takes a photo and the words to look for, and saves
 
 ## Before you record
 
-- Take a photo of your own desk with a few clear objects (cup, keyboard, headphones, phone). Copy it to the GPU machine as `photo.jpg`. Don't include faces, screens with private text or documents.
-- Do one full run and choose words that work.
-- Decide how you'll show `result.jpg`: VS Code over SSH or Jupyter both open images.
-
-If something is missed, lower `threshold=0.2` in `find.py` to `0.1`. If there are wrong boxes, raise it to `0.3`.
+Do one full run. If something is missed, lower `threshold=0.2` in `find.py` to `0.1`. If there are wrong boxes, raise it to `0.3`.
 
 Then record from a new, empty folder so that setup happens on camera.
 
@@ -26,8 +22,6 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-Then copy your `photo.jpg` into this folder.
-
 ### 2. Pull the model
 
 ```bash
@@ -36,9 +30,20 @@ hf download google/owlv2-base-patch16-ensemble
 
 Explain: the model is OWLv2 from Google. We use Hugging Face here because `find.py` loads it with Transformers.
 
-### 3. Show the photo
+### 3. Get the photo
 
-Open `photo.jpg`. Ask students what they would search for.
+```bash
+curl -L -A "demo" -o photo.jpg "https://commons.wikimedia.org/wiki/Special:FilePath/Fruits_in_the_table.jpg?width=1280"
+python3 -m http.server 8000 --bind 127.0.0.1 &
+```
+
+Open http://localhost:8000/photo.jpg in the browser. If the GPU machine is remote, first run this on your laptop:
+
+```bash
+ssh -L 8000:localhost:8000 <user>@<gpu-machine>
+```
+
+Explain: a free (CC0) photo from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fruits_in_the_table.jpg). Ask students what they can spot.
 
 ### 4. Show the code
 
@@ -52,37 +57,34 @@ cat find.py
 | `pipeline(...)` | One line loads the model. |
 | `detector(...)` | It returns a label, a score and a box for each match. |
 
-### 5. Find things
+### 5. Find the obvious things
 
 ```bash
-python find.py photo.jpg "cup" "keyboard"
+python find.py photo.jpg "pineapple" "banana" "orange"
 ```
 
-Open `result.jpg`.
+Open http://localhost:8000/result.jpg, and refresh it after each run.
 
-### 6. Change the words
+### 6. Find the hidden things
 
 ```bash
-python find.py photo.jpg "headphones" "something to write with"
+python find.py photo.jpg "elephant" "teapot" "boot"
 ```
 
-Explain: no retraining, only different words. Try a description such as "red cup".
+Explain: these are small and in the background. No retraining, only different words.
 
-### 7. Ask for something that isn't there
+### 7. Use a description
 
 ```bash
-python find.py photo.jpg "elephant"
+python find.py photo.jpg "glass bowl" "picture frame"
+```
+
+### 8. Ask for something that isn't there
+
+```bash
+python find.py photo.jpg "laptop"
 ```
 
 Explain: ideally it finds nothing. If it draws a box, use that to show that models can be wrong and what the score means.
 
-## No photo to hand?
-
-For rehearsal, use this sample with two cats and two remotes, common in Hugging Face examples:
-
-```bash
-curl -o photo.jpg http://images.cocodataset.org/val2017/000000039769.jpg
-python find.py photo.jpg "cat" "remote control"
-```
-
-Use your own photo in the video, so there is no question about rights to the image.
+When you finish, stop the web server with `kill %1`.

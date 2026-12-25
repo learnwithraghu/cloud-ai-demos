@@ -4,13 +4,13 @@
 
 What if you could search a photo the way you search the web?
 
-Type "cup", and a box appears around the cup. Type "headphones", and it looks for headphones.
+Type "pineapple", and a box appears around the pineapple. Type "elephant", and it goes looking for an elephant.
 
 Traditional object detection doesn't work like that. You pick a fixed list of objects, collect lots of photos, draw boxes on them by hand, and train a model. If you want one new object later, you're often back to collecting photos again.
 
 Zero-shot object detection changes that. Zero-shot means the model can look for something without us training it on our own examples. We give it a picture and a few words. It compares the words with parts of the picture, and tells us where it finds a match and how confident it is.
 
-We'll use OWLv2, an open model from Google. And we'll run it on our own GPU, so the photo stays on our machine.
+We'll use OWLv2, an open model from Google. And we'll run it on our own GPU, so there's no need to send photos to anyone else's service.
 
 Why should you care? The same idea can help you sort a photo library, check a shelf in a shop, or give an AI agent a way to see what's in front of it. It won't always be right, and that's worth seeing too.
 

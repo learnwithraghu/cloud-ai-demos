@@ -4,3 +4,7 @@ __pycache__/
 *.pyc
 *.db
 .venv/
+
+# Lambda build output
+lambda-web-functions-demo/function.zip
+lambda-web-functions-demo/package/

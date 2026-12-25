@@ -33,39 +33,37 @@ Technical video ideas for the channel. Ranked by fit with the channel format: co
 | I Hacked an AI's Brain With 20 Lines of Python (No Training, No Prompt) | `activation-steering-demo/` | Tesla T4 |
 | I Let AI Run `rm -rf /` on AWS. Here's What Happened | `lambda-microvm-demo/` | AWS Lambda MicroVMs |
 
-## New for review: data engineering (not built)
+## New for review: DuckDB (not built)
 
-Listed in suggested build order. All can start on one machine with open-source tools.
+Simple demos, best first. None needs a GPU; a simple instance is enough.
 
-### 1. My Data Lives Once. Two Engines Query It (Apache Polaris + DuckDB)
+### 1. I Turned DuckDB Into a Database Server
 
-- **Demo:** Start Polaris in Docker, write an Iceberg table with PyIceberg, then query and append to it from DuckDB. Both see the same rows, with no copy.
-- **Why it's fresh:** Students know databases; few have seen a shared open catalog. DuckDB documents [attaching Polaris](https://duckdb.org/docs/lts/core_extensions/iceberg/iceberg_rest_catalogs).
-- **Risk:** Catalog credentials and storage setup are fiddly. Do them off camera.
+- **Demo:** Start DuckDB on the instance, connect from a second machine, and write from both using the [Quack protocol](https://duckdb.org/2026/05/12/quack-remote-protocol).
+- **Student takeaway:** The difference between an in-app database and a server.
+- **Note:** Quack is new, so use DuckDB 2.0 on both sides and keep the port private.
 
-### 2. I Turned DuckDB Into a Database Server
+### 2. Can a Small Server Handle 1 Billion Rows?
 
-- **Demo:** Two terminals write to one DuckDB at the same time over the Quack protocol.
-- **Why it's fresh:** DuckDB is known as a single-process, in-app database. See [Quack](https://duckdb.org/2026/05/12/quack-remote-protocol) and [DuckDB 2.0](https://duckdb.org/2026/10/21/announcing-duckdb-200).
-- **Risk:** Quack is new, so pin the DuckDB version.
+- **Demo:** Create a billion rows as Parquet, run a group-by on the small instance, and watch time and memory.
+- **Student takeaway:** Big data doesn't always need a cluster.
+- **Note:** Check disk space and timing before choosing the final number.
 
-### 3. 1,000 Tiny Inserts: The Data Lake Problem Nobody Shows You
+### 3. Query a Huge File on the Internet Without Downloading It
 
-- **Demo:** Insert rows one at a time into Iceberg and count the files piling up. Do the same in DuckLake, which can keep small writes in its catalog database.
-- **Why it's fresh:** The small-files problem becomes something you can watch.
-- **Risk:** Check DuckLake's current data inlining defaults before claiming a result.
+- **Demo:** Run SQL directly on a public Parquet file by its URL, and show that only a small part is read.
+- **Student takeaway:** How column-based files save time and bandwidth.
 
-### 4. Stop Storing JSON as Text
+### 4. One SQL Query, Three Sources: CSV, Postgres and S3
 
-- **Demo:** Run the same query over the same events stored as JSON and as DuckDB's VARIANT type, and compare time and size.
-- **Why it's fresh:** VARIANT is part of [DuckDB 2.0](https://duckdb.org/2026/10/21/announcing-duckdb-200).
-- **Risk:** The speed gap depends on the data. Measure before choosing a title number.
+- **Demo:** Join a local file, a Postgres table and a file in S3 in a single query.
+- **Student takeaway:** You don't always need a pipeline to combine data.
 
-### 5. My AI Agent Found the Right Table by Itself
+### 5. Stop Storing JSON as Text
 
-- **Demo:** A local model on the T4 reads table names and descriptions from Polaris, picks a table, writes SQL, and DuckDB runs it.
-- **Why it's fresh:** It connects your ontology videos to the lakehouse.
-- **Risk:** Model output varies; keep the catalog small.
+- **Demo:** Store the same events as JSON and as VARIANT, then compare size and query time ([DuckDB 2.0](https://duckdb.org/2026/10/21/announcing-duckdb-200)).
+- **Student takeaway:** How the storage type affects speed.
+- **Note:** Results depend on the data, so measure before claiming a number.
 
 ## New for review: Hugging Face (not built)
 

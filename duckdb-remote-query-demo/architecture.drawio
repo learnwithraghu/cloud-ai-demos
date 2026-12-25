@@ -1,0 +1,22 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="duckdb-remote" name="DuckDB remote query">
+    <mxGraphModel dx="1000" dy="500" grid="1" gridSize="10" page="1" pageWidth="900" pageHeight="280">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="duck" value="Small machine&#xa;DuckDB, 500 MB limit" style="rounded=1;whiteSpace=wrap;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;" vertex="1" parent="1">
+          <mxGeometry x="60" y="90" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="file" value="hits.parquet on a web server&#xa;14.8 GB, 105 columns" style="rounded=1;whiteSpace=wrap;fillColor=#DBEAFE;strokeColor=#2563EB;" vertex="1" parent="1">
+          <mxGeometry x="560" y="90" width="220" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ask" value="1. Ask for only the parts needed" style="endArrow=block;" edge="1" parent="1" source="duck" target="file">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410" y="70" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="reply" value="2. Receive those bytes" style="endArrow=block;" edge="1" parent="1" source="file" target="duck">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="410" y="200" /></Array></mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

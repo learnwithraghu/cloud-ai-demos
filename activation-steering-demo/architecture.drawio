@@ -1,0 +1,44 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="activation-steering" name="Activation Steering">
+    <mxGraphModel dx="1200" dy="700" grid="1" gridSize="10" page="1" pageWidth="1160" pageHeight="520">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Activation Steering: change the answer without changing the prompt or weights" style="text;html=1;fontSize=20;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="820" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="pizza" value="Pizza sentences&#xa;average activations" style="rounded=1;whiteSpace=wrap;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="other" value="Other sentences&#xa;average activations" style="rounded=1;whiteSpace=wrap;fillColor=#F3F4F6;strokeColor=#4B5563;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="vector" value="Steering vector&#xa;(pizza - other) x strength" style="rounded=1;whiteSpace=wrap;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;" vertex="1" parent="1">
+          <mxGeometry x="420" y="135" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="question" value="Question&#xa;How do I learn Python?" style="rounded=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="340" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="early" value="Layers before 14" style="rounded=1;whiteSpace=wrap;fillColor=#DBEAFE;strokeColor=#2563EB;" vertex="1" parent="1">
+          <mxGeometry x="290" y="340" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="layer" value="Layer 14 output&#xa;+ vector" style="rounded=1;whiteSpace=wrap;fontStyle=1;fillColor=#FEF3C7;strokeColor=#D97706;strokeWidth=2;" vertex="1" parent="1">
+          <mxGeometry x="445" y="340" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="late" value="Layers after 14" style="rounded=1;whiteSpace=wrap;fillColor=#DBEAFE;strokeColor=#2563EB;" vertex="1" parent="1">
+          <mxGeometry x="600" y="340" width="150" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="answer" value="Answer drifts to pizza" style="rounded=1;whiteSpace=wrap;fontStyle=1;fillColor=#FEE2E2;strokeColor=#DC2626;" vertex="1" parent="1">
+          <mxGeometry x="800" y="340" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="pizza" target="vector"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="other" target="vector"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e3" value="forward hook" style="strokeColor=#D97706;strokeWidth=2;" edge="1" parent="1" source="vector" target="layer"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="question" target="early"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="early" target="layer"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="layer" target="late"><mxGeometry relative="1" as="geometry" /></mxCell>
+        <mxCell id="e7" edge="1" parent="1" source="late" target="answer"><mxGeometry relative="1" as="geometry" /></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

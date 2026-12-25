@@ -72,4 +72,4 @@ These are educational videos, so precision matters more than punch:
 
 ## Reference example
 
-For a complete worked example of the target voice, structure, and CTA placement, read `lambda-web-functions-demo/transcript.md` in this repo. Match its tone: direct, concrete, conversational, technically precise.
+For a complete worked example of the target voice, structure, and CTA placement, read `activation-steering-demo/transcript.md` in this repo. Match its tone: direct, concrete, conversational, technically precise.

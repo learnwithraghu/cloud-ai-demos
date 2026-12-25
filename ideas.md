@@ -78,6 +78,7 @@ Simple demos: one idea, a few lines, a result you can see. All run on the Tesla 
 
 ### 2. Find Anything in a Photo Just by Typing Its Name
 
+- **Status:** Code in `find-anything-demo/`, not yet run
 - **Demo:** Type "red cup" or "helmet", and the model draws a box around it.
 - **Student takeaway:** Object detection without training.
 

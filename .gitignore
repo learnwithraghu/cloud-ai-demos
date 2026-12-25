@@ -8,3 +8,7 @@ __pycache__/
 # Lambda build output
 lambda-web-functions-demo/function.zip
 lambda-web-functions-demo/package/
+
+# Lambda build output
+lambda-durable-functions-demo/function.zip
+lambda-durable-functions-demo/package/

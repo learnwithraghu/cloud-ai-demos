@@ -20,36 +20,23 @@
 
         <!-- Lane 1: Support Role -->
         <mxCell id="lane1" value="Run 1:  --role support  (Restricted Role)" style="swimlane;startSize=32;rounded=1;arcSize=8;fillColor=#FEF2F2;strokeColor=#DC2626;strokeWidth=1.5;fontColor=#991B1B;fontStyle=1;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="216" width="1080" height="190" as="geometry" />
+          <mxGeometry x="40" y="216" width="1080" height="170" as="geometry" />
         </mxCell>
 
         <mxCell id="s_user" value="Support User&#xa;role = support" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#DC2626;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#991B1B;" vertex="1" parent="lane1">
-          <mxGeometry x="24" y="74" width="140" height="64" as="geometry" />
+          <mxGeometry x="24" y="64" width="140" height="64" as="geometry" />
         </mxCell>
 
-        <mxCell id="s_direct" value="[1] Direct LLM&#xa;(No ontology, no roles)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#1E3A8A;" vertex="1" parent="lane1">
-          <mxGeometry x="220" y="42" width="180" height="54" as="geometry" />
-        </mxCell>
-        <mxCell id="s_leak" value="LEAKS DATA&#xa;Generates SQL &amp; queries orders.db" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#DC2626;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#991B1B;" vertex="1" parent="lane1">
-          <mxGeometry x="480" y="42" width="230" height="54" as="geometry" />
-        </mxCell>
-
-        <mxCell id="s_onto" value="[2] Ontology-Powered LLM&#xa;qwen2.5-coder:7b + ontology.yaml" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#1E3A8A;" vertex="1" parent="lane1">
-          <mxGeometry x="220" y="114" width="180" height="56" as="geometry" />
+        <mxCell id="s_onto" value="Ontology-Powered LLM&#xa;qwen2.5-coder:7b + ontology.yaml" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;strokeWidth=1.5;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#1E3A8A;" vertex="1" parent="lane1">
+          <mxGeometry x="220" y="64" width="190" height="64" as="geometry" />
         </mxCell>
         <mxCell id="s_block" value="BLOCKED (No SQL Run)&#xa;ACCESS DENIED: Only the finance&#xa;role can view Revenue." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontSize=11;fontStyle=1;fontFamily=Helvetica;fontColor=#166534;" vertex="1" parent="lane1">
-          <mxGeometry x="480" y="114" width="230" height="56" as="geometry" />
+          <mxGeometry x="470" y="64" width="230" height="64" as="geometry" />
         </mxCell>
         <mxCell id="s_nodb" value="orders.db&#xa;Not Touched" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=10;fillColor=#F3F4F6;strokeColor=#9CA3AF;dashed=1;fontSize=11;fontFamily=Helvetica;fontColor=#6B7280;" vertex="1" parent="lane1">
-          <mxGeometry x="810" y="112" width="100" height="60" as="geometry" />
+          <mxGeometry x="730" y="64" width="100" height="64" as="geometry" />
         </mxCell>
 
-        <mxCell id="es1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6B7280;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="lane1" source="s_user" target="s_direct">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
-        <mxCell id="es2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#DC2626;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="lane1" source="s_direct" target="s_leak">
-          <mxGeometry relative="1" as="geometry" />
-        </mxCell>
         <mxCell id="es3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;strokeColor=#6B7280;strokeWidth=1.5;endArrow=block;endFill=1;" edge="1" parent="lane1" source="s_user" target="s_onto">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
@@ -59,7 +46,7 @@
 
         <!-- Lane 2: Finance Role -->
         <mxCell id="lane2" value="Run 2:  --role finance  (Authorized Role)" style="swimlane;startSize=32;rounded=1;arcSize=8;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontColor=#065F46;fontStyle=1;fontSize=13;fontFamily=Helvetica;" vertex="1" parent="1">
-          <mxGeometry x="40" y="430" width="1080" height="170" as="geometry" />
+          <mxGeometry x="40" y="410" width="1080" height="170" as="geometry" />
         </mxCell>
 
         <mxCell id="f_user" value="Finance User&#xa;role = finance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#059669;fontSize=12;fontStyle=1;fontFamily=Helvetica;fontColor=#065F46;" vertex="1" parent="lane2">

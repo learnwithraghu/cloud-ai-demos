@@ -51,6 +51,7 @@ Simple demos, best first. None needs a GPU; a simple instance is enough.
 
 ### 3. Query a Huge File on the Internet Without Downloading It
 
+- **Status:** Guide in `duckdb-remote-query-demo/`, not yet run
 - **Demo:** Run SQL directly on a public Parquet file by its URL, and show that only a small part is read.
 - **Student takeaway:** How column-based files save time and bandwidth.
 

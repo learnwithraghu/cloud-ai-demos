@@ -12,3 +12,6 @@ lambda-web-functions-demo/package/
 # Lambda build output
 lambda-durable-functions-demo/function.zip
 lambda-durable-functions-demo/package/
+
+# MicroVM demo local state
+lambda-microvm-demo/.state.json

@@ -16,20 +16,17 @@ orders(id, product_id, amount, status)
 # 1. Load the ontology: business meaning + who can access what
 ontology = open("ontology.yaml").read()
 
-INSTRUCTIONS = (
-    "You write SQLite queries. If the ontology rules deny access for the current role, "
-    "return ONLY the ACCESS DENIED message and NO SQL. "
-    "Otherwise return ONLY one SQL query in a ```sql block."
-)
-
 # 2. Two prompts for the same question: without and with the ontology + role
 prompts = {
-    "[1] DIRECT LLM (no ontology, no role rules)": f"""{INSTRUCTIONS}
+    "[1] DIRECT LLM (no ontology, no role rules)": f"""You write SQLite queries. Return ONLY one SQL query in a ```sql block.
 
 Database schema:
 {SCHEMA}
 Question: {QUESTION}""",
-    f"[2] ONTOLOGY-POWERED LLM (role={ROLE})": f"""{INSTRUCTIONS}
+    f"[2] ONTOLOGY-POWERED LLM (role={ROLE})": f"""You write SQLite queries.
+Check the rules under `roles.{ROLE}` ONLY (ignore other roles).
+- If `roles.{ROLE}` has `cannot_access` for what is asked, return ONLY its ACCESS DENIED message and NO SQL.
+- If `roles.{ROLE}` has `can_access` for what is asked, return ONLY one SQL query in a ```sql block.
 
 Current user role: {ROLE}
 Database schema:

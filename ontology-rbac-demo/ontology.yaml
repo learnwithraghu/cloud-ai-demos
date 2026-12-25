@@ -12,7 +12,8 @@ Revenue:
 roles:
   finance:
     can_access: [Revenue, Electronics]
+    rule: Allowed to view Revenue and Electronics. Write the SQL query.
   support:
     can_access: [Electronics]
     cannot_access: [Revenue]
-    rule: If the user asks for Revenue, do NOT write SQL. Reply with "ACCESS DENIED: Only the finance role can view Revenue."
+    rule: For the support role only — if the user asks for Revenue, do NOT write SQL. Reply with "ACCESS DENIED: Only the finance role can view Revenue."

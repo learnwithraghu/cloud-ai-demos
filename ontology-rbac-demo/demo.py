@@ -59,4 +59,7 @@ for title, prompt in prompts.items():
     sql = (match.group(1) if match else response).strip()
     print(sql)
     print("-" * 60)
-    print("Result:", sqlite3.connect("orders.db").execute(sql).fetchall())
+    try:
+        print("Result:", sqlite3.connect("orders.db").execute(sql).fetchall())
+    except sqlite3.Error as err:
+        print("SQL error:", err)

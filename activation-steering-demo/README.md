@@ -4,51 +4,33 @@
 - I Made an AI Obsessed With Pizza Without Changing Its Prompt
 - Steering Vectors Explained: Control an LLM From the Inside
 
-One script, `demo.py`. It pauses between steps, so you talk, press Enter, and talk again.
+`demo.py` is 20 lines. The example sentences live in `pizza.txt` and `other.txt`.
 
-> Not run yet. Do the rehearsal below before you record.
+> Not run yet. Do the rehearsal before you record.
 
 ## Part A: Setup (before recording)
 
-On the T4 machine:
-
 ```bash
-# 1. Check the GPU is visible
-nvidia-smi
-
-# 2. Get the code
+nvidia-smi    # the GPU is visible
 git clone -b lambda-microvm-demo https://github.com/learnwithraghu/cloud-ai-demos.git
 cd cloud-ai-demos/activation-steering-demo
-
-# 3. Install
 python3 -m venv .venv && source .venv/bin/activate
-pip install -r requirements.txt
-
-# 4. Rehearse (the first run also downloads the model)
-python demo.py --tune
 ```
 
-The first line printed by the script must end in `on cuda`.
+## Part B: Rehearse
 
-## Part B: Pick the strength (before recording)
-
-`--tune` answers the question at seven strengths. Choose the lowest one that talks about pizza and still makes sense.
-
-| What you see | Do this |
-| --- | --- |
-| No pizza anywhere | `python demo.py --tune --layer 10`, then try `--layer 18` |
-| Gibberish | Use a lower strength |
-| A good answer at, say, 0.35 | Record with `--strength 0.35` |
-
-Then run the full demo once, pressing Enter through every step:
+Run the commands in Part C once, then try other strengths. The number after `demo.py` is the strength:
 
 ```bash
-python demo.py --strength 0.3
+python demo.py 0.5
+python demo.py 1
+python demo.py 2
+python demo.py 4
 ```
 
-## Part C: Record
+Record with the lowest strength that talks about pizza and still makes sense. No pizza: go higher. Gibberish: go lower. The default is 1.5, a starting guess.
 
-Total: about 7 minutes on camera plus your opening and closing.
+## Part C: Record
 
 ### Opening (headshot, about 1 minute)
 
@@ -58,34 +40,60 @@ Total: about 7 minutes on camera plus your opening and closing.
 > Today we'll find the numbers that mean 'pizza', push them into the model's head, and watch what happens when we ask about something completely different.
 > Let's practice hands on with a quick demo in KodeKloud Lab—your personal practice playground, where you learn by practicing and learn by doing, just like this."
 
-### Screen 1: the code (about 1.5 minutes)
+### 1. Get the tools and the model (on screen)
 
-Open `demo.py` and show only the section marked **THE HACK**.
+```bash
+pip install -r requirements.txt
+hf download Qwen/Qwen2.5-1.5B-Instruct
+```
+
+> "Two commands. The first installs PyTorch and Transformers. The second pulls a small open model from Hugging Face onto our machine."
+
+Both were probably cached in rehearsal, so they finish quickly. For a real download on camera, rehearse on a different machine.
+
+### 2. The examples
+
+```bash
+cat pizza.txt
+cat other.txt
+```
+
+> "A few sentences about pizza, a few about anything else. This isn't training. It's just examples."
+
+### 3. The 20 lines
+
+```bash
+cat demo.py
+```
 
 | Point at | Say |
 | --- | --- |
-| `PIZZA` and `OTHER` lists | "Six sentences about pizza, six about anything else. This isn't training. It's just examples." |
-| `brain()` | "This reads the model's thoughts for each word, at one layer in the middle." |
-| `diff = ...` | "Average the pizza thoughts, subtract the other thoughts. What's left is pizza. That's our steering vector." |
-| `steer()` | "And this adds it back while the model is answering. No weights change." |
+| `thoughts()` | "Every word becomes a list of numbers inside the model. We average them at one middle layer." |
+| `vector = ...` | "Pizza thoughts minus other thoughts. What's left is our steering vector." |
+| `register_forward_hook` | "While the model answers, we add that vector. No weights change." |
 
-### Screen 2: run it (about 4.5 minutes)
+### 4. Run it
 
 ```bash
-clear
-python demo.py --strength 0.3
+python demo.py
 ```
 
-| Step | On screen | Say |
-| --- | --- | --- |
-| 1 | Normal answer | "We ask how to learn Python. A sensible answer, as you'd expect." |
-| 2 | Hacked answer | Before Enter: "Same model, same question. I'm only adding the vector." Then read the pizza part aloud. |
-| 3 | Rows of numbers | "This is all the hack is. Each thought has this many numbers, here are the first eight, and the last row is the difference." |
-| 4 | Words highlighted red | "Red means the word points the same way as our vector. Compare the food sentence with the tax sentence." |
-| 5a | Very strong steering | Before Enter: "What if we push much harder?" Then react to what you see. |
-| 5b | Negative steering | "And if we subtract pizza instead of adding it? Let's see." |
+> After the normal answer: "A sensible answer. Now here's the steering vector, just a list of numbers."
 
-Negative steering pushes away from pizza. It may look like a normal answer, so don't promise a dramatic change.
+Press Enter, then:
+
+> "Same model, same question. Watch what it talks about now."
+
+### 5. Turn the knob
+
+```bash
+python demo.py 4     # too much
+python demo.py -1.5  # push away from pizza
+```
+
+> "Push too hard and see what happens. Push the other way and we subtract pizza instead."
+
+Negative steering may look like a normal answer, so don't promise a dramatic change.
 
 ### Closing (headshot)
 
@@ -94,7 +102,3 @@ Negative steering pushes away from pizza. It may look like a normal answer, so d
 > If you'd like to go deeper, do check out our detailed courses on KodeKloud, where you can practise these topics with hands-on labs. Visit kodekloud.com to explore the courses and start learning by doing.
 > Tell me in the comments: what should we make the AI obsessed with next?
 > Thanks for watching, and I'll see you in the next video."
-
-## Note on the title
-
-The part marked THE HACK is longer than 20 lines on screen because of the example sentences. The core, building the vector and adding it, is about 10 lines.
